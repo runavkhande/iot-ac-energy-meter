@@ -4,7 +4,7 @@ A Mechatronics Engineering group project that measures AC voltage, current, powe
 
 ## Contents
 
-- `src/iot_ac_energy_meter_extracted.ino` — code transcribed from the Code section of the supplied project report. Credentials in the report were masked.
+- `src/iot_ac_energy_meter_extracted.ino` — corrected and organized ESP32 source based on the code in the supplied project report.
 - `assets/` — 30 selected images embedded in the supplied Word report. The Terna logo duplicates and the serial-monitor text screenshot were removed; project diagrams, prototype photos, and dashboard visuals remain.
 
 ## Hardware and software mentioned
@@ -13,13 +13,16 @@ ESP32, EmonLib, EEPROM, Wi-Fi, Blynk, a DWIN serial HMI, and a relay. The report
 
 ## Source status
 
-This is a source extract, not a verified build. The code refers to `HMI_voltage` and `Vrms_int`, which are not defined in the extracted section, and includes a comment indicating continuation from existing variables. The report does not provide enough source context to confirm that it compiles or matches the final prototype. Please supply the original project files or presentation if available.
+The report's code had missing voltage-display variables and incomplete DWIN relay-frame handling. The source now defines the display packet, parses complete DWIN serial frames, fixes the relay function, and initializes energy timing after sensor warm-up. These repairs are based on the report and common DWIN UART framing; they have not been verified against the physical HMI, relay wiring, or a hardware build. Check the HMI variable addresses, sensor calibration, and board connections for your prototype before use.
+
+The DWIN relay control variable is set to VP `0x0037`, matching the address in the report's code. The voltage value is sent to VP `0x0031`, matching the report's address list. The cost rate is set to `10.0` per kWh; adjust it and the currency label for your location.
 
 ## Credentials
 
-No Wi-Fi password or Blynk auth token is included. Set credentials locally and do not commit them. The report itself masks these values.
+No Wi-Fi password or Blynk auth token is included. Replace the `YOUR_...` placeholders locally before running. Never commit real credentials to this public repository.
 
 ## Safety
 
 The prototype measures mains AC. Work with mains voltage only with appropriate isolation, enclosures, and qualified supervision.
+
 
