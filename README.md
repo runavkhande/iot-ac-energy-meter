@@ -1,6 +1,6 @@
 # IoT Based AC Energy Meter
 
-A collaborative Mechatronics Engineering group project that measures AC voltage, current, power, power factor and energy, estimates cost, and sends readings to a Blynk dashboard. The report describes an ESP32-based build with an LCD/HMI display and a relay.
+A collaborative four-person Mechatronics Engineering group project that measures AC voltage, current, power, power factor and energy, estimates cost, and sends readings to a Blynk dashboard. The report describes an ESP32-based build with an LCD/HMI display and a relay.
 
 ## Contents
 
@@ -11,7 +11,7 @@ A collaborative Mechatronics Engineering group project that measures AC voltage,
 
 ESP32, EmonLib, EEPROM, Wi-Fi, Blynk, a DWIN serial HMI, and a relay. The report also discusses current and voltage sensing.
 
-This project was completed collaboratively by a student group. Individual contributor names were not provided, so they are not listed here.
+This project was completed collaboratively by a group of four. Individual contributor names were not provided, so they are not listed here.
 
 ## Blynk dashboard pins
 
