@@ -13,6 +13,10 @@ ESP32, EmonLib, EEPROM, Wi-Fi, Blynk, a DWIN serial HMI, and a relay. The report
 
 This project was completed collaboratively by a student group. Individual contributor names were not provided, so they are not listed here.
 
+## Blynk dashboard pins
+
+The source follows the supplied dashboard photo: V0 = voltage, V1 = current, V2 = power, V3 = energy consumption, and V4 = estimated cost.
+
 ## Source status
 
 The report's code had missing voltage-display variables and incomplete DWIN relay-frame handling. The source now defines the display packet, parses complete DWIN serial frames, fixes the relay function, and initializes energy timing after sensor warm-up. These repairs are based on the report and common DWIN UART framing; they have not been verified against the physical HMI, relay wiring, or a hardware build. Check the HMI variable addresses, sensor calibration, and board connections for your prototype before use.
