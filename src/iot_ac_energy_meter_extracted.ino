@@ -37,6 +37,10 @@ BlynkTimer timer;
 
 float kWh = 0.0f;
 float estimatedCost = 0.0f;
+float lastSavedKWh = 0.0f;
+unsigned long lastEepromSaveMillis = 0;
+constexpr float EEPROM_SAVE_DELTA_KWH = 0.01f;
+constexpr unsigned long EEPROM_SAVE_INTERVAL_MS = 60000UL;
 unsigned long lastMillis = 0;
 
 // DWIN reply parser; it handles fragmented serial reads and rejects oversized
@@ -61,6 +65,8 @@ void setup() {
   dwin.begin(115200, SERIAL_8N1, DWIN_RX_PIN, DWIN_TX_PIN);
   EEPROM.begin(sizeof(kWh));
   readKWhFromEEPROM();
+  lastSavedKWh = kWh;
+  lastEepromSaveMillis = millis();
 
   emon.voltage(35, VOLTAGE_CALIBRATION, 1.7);
   emon.current(34, CURRENT_CALIBRATION);
@@ -166,7 +172,7 @@ void sendEnergyDataToBlynk() {
       "Vrms: %.2f V\tIrms: %.4f A\tPower: %.2f W\tPF: %.2f\tkWh: %.5f\tEstimated cost: %.2f\n",
       emon.Vrms, emon.Irms, emon.realPower, emon.powerFactor, kWh, estimatedCost);
 
-  saveKWhToEEPROM();
+  saveKWhIfNeeded();
   sendVoltageToDwin(emon.Vrms);
 
   Blynk.virtualWrite(V0, emon.Vrms);
@@ -188,5 +194,16 @@ void readKWhFromEEPROM() {
 void saveKWhToEEPROM() {
   EEPROM.put(EEPROM_KWH_ADDRESS, kWh);
   EEPROM.commit();
+  lastSavedKWh = kWh;
+  lastEepromSaveMillis = millis();
+}
+
+// Avoid committing to flash on every cloud update. Save only after a useful
+// energy change and at most once per minute to reduce storage wear.
+void saveKWhIfNeeded() {
+  const unsigned long now = millis();
+  const bool intervalElapsed = now - lastEepromSaveMillis >= EEPROM_SAVE_INTERVAL_MS;
+  const bool energyDeltaReached = fabsf(kWh - lastSavedKWh) >= EEPROM_SAVE_DELTA_KWH;
+  if (intervalElapsed && energyDeltaReached) saveKWhToEEPROM();
 }
 
