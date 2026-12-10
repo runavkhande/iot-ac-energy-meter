@@ -172,9 +172,9 @@ void sendEnergyDataToBlynk() {
   Blynk.virtualWrite(V0, emon.Vrms);
   Blynk.virtualWrite(V1, emon.Irms);
   Blynk.virtualWrite(V2, emon.realPower);
-  Blynk.virtualWrite(V3, emon.powerFactor);
-  Blynk.virtualWrite(V4, kWh);
-  Blynk.virtualWrite(V5, estimatedCost);
+  // Match the supplied dashboard screenshot: V3 is energy and V4 is cost.
+  Blynk.virtualWrite(V3, kWh);
+  Blynk.virtualWrite(V4, estimatedCost);
 }
 
 void readKWhFromEEPROM() {
