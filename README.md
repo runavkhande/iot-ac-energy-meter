@@ -1,15 +1,17 @@
 # IoT Based AC Energy Meter
 
-A Mechatronics Engineering group project that measures AC voltage, current, power, power factor and energy, estimates cost, and sends readings to a Blynk dashboard. The report describes an ESP32-based build with an LCD/HMI display and a relay.
+A collaborative Mechatronics Engineering group project that measures AC voltage, current, power, power factor and energy, estimates cost, and sends readings to a Blynk dashboard. The report describes an ESP32-based build with an LCD/HMI display and a relay.
 
 ## Contents
 
 - `src/iot_ac_energy_meter_extracted.ino` — corrected and organized ESP32 source based on the code in the supplied project report.
-- `assets/` — 30 selected images embedded in the supplied Word report. The Terna logo duplicates and the serial-monitor text screenshot were removed; project diagrams, prototype photos, and dashboard visuals remain.
+- `assets/` — selected report images and two additional project photos: the dashboard with the prototype, and a close-up of the meter hardware. The Terna logo duplicates and the serial-monitor text screenshot were removed.
 
 ## Hardware and software mentioned
 
 ESP32, EmonLib, EEPROM, Wi-Fi, Blynk, a DWIN serial HMI, and a relay. The report also discusses current and voltage sensing.
+
+This project was completed collaboratively by a student group. Individual contributor names were not provided, so they are not listed here.
 
 ## Source status
 
